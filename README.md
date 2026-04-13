@@ -3,7 +3,7 @@
 
 ## Overview
 
-**Data Science Salary Guide Prediction** is a project designed to predict salaries for data science and related roles in the year 2025. It uses six robust models to calculate salary projections, including:
+**Data Science Salary Guide Prediction** is a project designed to predict salaries for data science and related roles in the year 2026. It uses six robust models to calculate salary projections, including:
 
 1. **BERT (Bidirectional Encoder Representations from Transformers)** - Extracts structured information (roles, levels, and salary ranges) from unstructured job descriptions.
 2. **CAGR (Compound Annual Growth Rate)** - Predicts steady growth in salaries based on historical data.

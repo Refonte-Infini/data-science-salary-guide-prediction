@@ -77,7 +77,7 @@ public class Main {
     // Main function
     public static void main(String[] args) {
         // Mock data
-        JSONArray salaryMock = new JSONArray("[{\"Role\":\"Data Analyst\",\"Entry-Level 2024\":70000,\"Mid-Level 2024\":95000,\"Senior-Level 2024\":120000},{\"Role\":\"Data Scientist\",\"Entry-Level 2024\":90000,\"Mid-Level 2024\":120000,\"Senior-Level 2024\":150000}]");
+        JSONArray salaryMock = new JSONArray("[{\"Role\":\"Data Analyst\",\"Entry-Level 2025\":75000,\"Mid-Level 2025\":102000,\"Senior-Level 2025\":130000},{\"Role\":\"Data Scientist\",\"Entry-Level 2025\":97000,\"Mid-Level 2025\":130000,\"Senior-Level 2025\":162000}]");
         JSONArray demandMock = new JSONArray("[{\"Role\":\"Data Analyst\",\"Demand Factor\":0.1},{\"Role\":\"Data Scientist\",\"Demand Factor\":0.12}]");
         JSONArray geographicMock = new JSONArray("[{\"Role\":\"Data Analyst\",\"Geographic Factor\":0.05},{\"Role\":\"Data Scientist\",\"Geographic Factor\":0.07}]");
         Map<String, Double> skillsMock = Map.of("Python", 0.05, "SQL", 0.03, "Machine Learning", 0.02);
@@ -108,15 +108,15 @@ public class Main {
             bertResults.forEach(System.out::println);
         }
 
-        // Calculate 2025 salaries
+        // Calculate 2026 salaries
         List<Map<String, Object>> results = new ArrayList<>();
         for (int i = 0; i < salaryData.length(); i++) {
             JSONObject roleData = salaryData.getJSONObject(i);
             String role = roleData.getString("Role");
 
-            double entrySalary2024 = roleData.getDouble("Entry-Level 2024");
-            double midSalary2024 = roleData.getDouble("Mid-Level 2024");
-            double seniorSalary2024 = roleData.getDouble("Senior-Level 2024");
+            double entrySalary2025 = roleData.getDouble("Entry-Level 2025");
+            double midSalary2025 = roleData.getDouble("Mid-Level 2025");
+            double seniorSalary2025 = roleData.getDouble("Senior-Level 2025");
 
             double demandFactor = demandData.toList().stream()
                     .map(d -> (Map<?, ?>) d)
@@ -131,14 +131,14 @@ public class Main {
                     .findFirst().orElse(0.0);
 
             // Apply CAGR based on historical data
-            double entryCAGR = calculateCAGR(entrySalary2024 * 0.95, entrySalary2024, 1);
-            double midCAGR = calculateCAGR(midSalary2024 * 0.9, midSalary2024, 1);
-            double seniorCAGR = calculateCAGR(seniorSalary2024 * 0.85, seniorSalary2024, 1);
+            double entryCAGR = calculateCAGR(entrySalary2025 * 0.95, entrySalary2025, 1);
+            double midCAGR = calculateCAGR(midSalary2025 * 0.9, midSalary2025, 1);
+            double seniorCAGR = calculateCAGR(seniorSalary2025 * 0.85, seniorSalary2025, 1);
 
             // Apply models
-            double entryInflated = adjustForInflation(entrySalary2024, inflationRate + entryCAGR);
-            double midInflated = adjustForInflation(midSalary2024, inflationRate + midCAGR);
-            double seniorInflated = adjustForInflation(seniorSalary2024, inflationRate + seniorCAGR);
+            double entryInflated = adjustForInflation(entrySalary2025, inflationRate + entryCAGR);
+            double midInflated = adjustForInflation(midSalary2025, inflationRate + midCAGR);
+            double seniorInflated = adjustForInflation(seniorSalary2025, inflationRate + seniorCAGR);
 
             double entryWithSkills = adjustForSkillsPremium(entryInflated, skillsMock);
             double midWithSkills = adjustForSkillsPremium(midInflated, skillsMock);
@@ -151,14 +151,14 @@ public class Main {
             // Store results
             Map<String, Object> result = new HashMap<>();
             result.put("Role", role);
-            result.put("Entry-Level 2025", entryFinal);
-            result.put("Mid-Level 2025", midFinal);
-            result.put("Senior-Level 2025", seniorFinal);
+            result.put("Entry-Level 2026", entryFinal);
+            result.put("Mid-Level 2026", midFinal);
+            result.put("Senior-Level 2026", seniorFinal);
             results.add(result);
         }
 
         // Display results
-        System.out.println("Predicted Salaries for 2025:");
+        System.out.println("Predicted Salaries for 2026:");
         results.forEach(System.out::println);
     }
 }

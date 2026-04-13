@@ -68,8 +68,8 @@ def extract_salary_details(bert_pipeline, job_description):
 
 # Mock Data
 salary_mock = [
-    {"Role": "Data Analyst", "Entry-Level 2024": 70000, "Mid-Level 2024": 95000, "Senior-Level 2024": 120000},
-    {"Role": "Data Scientist", "Entry-Level 2024": 90000, "Mid-Level 2024": 120000, "Senior-Level 2024": 150000},
+    {"Role": "Data Analyst", "Entry-Level 2025": 75000, "Mid-Level 2025": 102000, "Senior-Level 2025": 130000},
+    {"Role": "Data Scientist", "Entry-Level 2025": 97000, "Mid-Level 2025": 130000, "Senior-Level 2025": 162000},
 ]
 demand_mock = [{"Role": "Data Analyst", "Demand Factor": 0.1}, {"Role": "Data Scientist", "Demand Factor": 0.12}]
 geographic_mock = [
@@ -109,19 +109,19 @@ def main():
     merged_data = pd.merge(salary_data, demand_data, on="Role")
     merged_data = pd.merge(merged_data, geographic_data, on="Role")
 
-    # Calculate 2025 salaries
+    # Calculate 2026 salaries
     inflation_rate = 0.025
-    entry_2025, mid_2025, senior_2025 = [], [], []
+    entry_2026, mid_2026, senior_2026 = [], [], []
 
     for _, row in merged_data.iterrows():
         # Apply CAGR to project salaries (assuming historical data for past years)
-        entry_cagr = calculate_cagr(row["Entry-Level 2024"] * 0.95, row["Entry-Level 2024"], 1)
-        mid_cagr = calculate_cagr(row["Mid-Level 2024"] * 0.9, row["Mid-Level 2024"], 1)
-        senior_cagr = calculate_cagr(row["Senior-Level 2024"] * 0.85, row["Senior-Level 2024"], 1)
+        entry_cagr = calculate_cagr(row["Entry-Level 2025"] * 0.95, row["Entry-Level 2025"], 1)
+        mid_cagr = calculate_cagr(row["Mid-Level 2025"] * 0.9, row["Mid-Level 2025"], 1)
+        senior_cagr = calculate_cagr(row["Senior-Level 2025"] * 0.85, row["Senior-Level 2025"], 1)
 
-        entry_inflated = inflation_adjustment(row["Entry-Level 2024"], inflation_rate + entry_cagr)
-        mid_inflated = inflation_adjustment(row["Mid-Level 2024"], inflation_rate + mid_cagr)
-        senior_inflated = inflation_adjustment(row["Senior-Level 2024"], inflation_rate + senior_cagr)
+        entry_inflated = inflation_adjustment(row["Entry-Level 2025"], inflation_rate + entry_cagr)
+        mid_inflated = inflation_adjustment(row["Mid-Level 2025"], inflation_rate + mid_cagr)
+        senior_inflated = inflation_adjustment(row["Senior-Level 2025"], inflation_rate + senior_cagr)
 
         entry_skills = skills_premium_adjustment(entry_inflated, skills_data)
         mid_skills = skills_premium_adjustment(mid_inflated, skills_data)
@@ -131,18 +131,18 @@ def main():
         mid_final = demand_geographic_adjustment(mid_skills, row["Demand Factor"], row["Geographic Factor"])
         senior_final = demand_geographic_adjustment(senior_skills, row["Demand Factor"], row["Geographic Factor"])
 
-        entry_2025.append(entry_final)
-        mid_2025.append(mid_final)
-        senior_2025.append(senior_final)
+        entry_2026.append(entry_final)
+        mid_2026.append(mid_final)
+        senior_2026.append(senior_final)
 
     # Add results to DataFrame
-    merged_data["Entry-Level 2025"] = entry_2025
-    merged_data["Mid-Level 2025"] = mid_2025
-    merged_data["Senior-Level 2025"] = senior_2025
+    merged_data["Entry-Level 2026"] = entry_2026
+    merged_data["Mid-Level 2026"] = mid_2026
+    merged_data["Senior-Level 2026"] = senior_2026
 
     # Display final results
-    print("Predicted Salaries for 2025:")
-    print(merged_data[["Role", "Entry-Level 2025", "Mid-Level 2025", "Senior-Level 2025"]])
+    print("Predicted Salaries for 2026:")
+    print(merged_data[["Role", "Entry-Level 2026", "Mid-Level 2026", "Senior-Level 2026"]])
 
 # Run the program
 if __name__ == "__main__":

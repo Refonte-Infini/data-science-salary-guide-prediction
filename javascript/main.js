@@ -94,15 +94,15 @@ const main = async () => {
     const salaryMock = [
         {
             Role: "Data Analyst",
-            "Entry-Level 2024": 70000,
-            "Mid-Level 2024": 95000,
-            "Senior-Level 2024": 120000,
+            "Entry-Level 2025": 75000,
+            "Mid-Level 2025": 102000,
+            "Senior-Level 2025": 130000,
         },
         {
             Role: "Data Scientist",
-            "Entry-Level 2024": 90000,
-            "Mid-Level 2024": 120000,
-            "Senior-Level 2024": 150000,
+            "Entry-Level 2025": 97000,
+            "Mid-Level 2025": 130000,
+            "Senior-Level 2025": 162000,
         },
     ];
     const demandMock = [
@@ -146,13 +146,13 @@ const main = async () => {
     // Inflation rate
     const inflationRate = 0.025; // 2.5% inflation
 
-    // Calculate 2025 salaries
+    // Calculate 2026 salaries
     const results = salaryData.map((roleData) => {
         const role = roleData.Role;
 
-        const entrySalary2024 = roleData["Entry-Level 2024"];
-        const midSalary2024 = roleData["Mid-Level 2024"];
-        const seniorSalary2024 = roleData["Senior-Level 2024"];
+        const entrySalary2025 = roleData["Entry-Level 2025"];
+        const midSalary2025 = roleData["Mid-Level 2025"];
+        const seniorSalary2025 = roleData["Senior-Level 2025"];
 
         const demandFactor =
             demandData.find((d) => d.Role === role)?.["Demand Factor"] || 0;
@@ -163,28 +163,28 @@ const main = async () => {
 
         // Apply CAGR based on historical data
         const entryCAGR = calculateCAGR(
-            entrySalary2024 * 0.95,
-            entrySalary2024,
+            entrySalary2025 * 0.95,
+            entrySalary2025,
             1
         ); // Assuming 5% increase historically
-        const midCAGR = calculateCAGR(midSalary2024 * 0.9, midSalary2024, 1); // Assuming 10% increase historically
+        const midCAGR = calculateCAGR(midSalary2025 * 0.9, midSalary2025, 1); // Assuming 10% increase historically
         const seniorCAGR = calculateCAGR(
-            seniorSalary2024 * 0.85,
-            seniorSalary2024,
+            seniorSalary2025 * 0.85,
+            seniorSalary2025,
             1
         ); // Assuming 15% increase historically
 
         // Inflation-adjusted salaries
         const entryInflated = adjustForInflation(
-            entrySalary2024,
+            entrySalary2025,
             inflationRate + entryCAGR
         );
         const midInflated = adjustForInflation(
-            midSalary2024,
+            midSalary2025,
             inflationRate + midCAGR
         );
         const seniorInflated = adjustForInflation(
-            seniorSalary2024,
+            seniorSalary2025,
             inflationRate + seniorCAGR
         );
 
@@ -218,14 +218,14 @@ const main = async () => {
 
         return {
             Role: role,
-            "Entry-Level 2025": entryFinal.toFixed(2),
-            "Mid-Level 2025": midFinal.toFixed(2),
-            "Senior-Level 2025": seniorFinal.toFixed(2),
+            "Entry-Level 2026": entryFinal.toFixed(2),
+            "Mid-Level 2026": midFinal.toFixed(2),
+            "Senior-Level 2026": seniorFinal.toFixed(2),
         };
     });
 
     // Display Results
-    console.log("Predicted Salaries for 2025:");
+    console.log("Predicted Salaries for 2026:");
     console.table(results);
 };
 
