@@ -127,7 +127,7 @@ const main = async () => {
         "Hiring a senior Data Engineer with experience in cloud platforms. Salary up to $175,000.",
     ];
 
-    const use_bert = false;
+    const use_bert = process.argv.includes("--use-bert");
     if (use_bert) {
         // Initialize BERT pipeline
         const nerPipeline = await initializeBERT();

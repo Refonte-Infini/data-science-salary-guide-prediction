@@ -1,3 +1,4 @@
+import sys
 import requests
 import pandas as pd
 from transformers import pipeline
@@ -92,7 +93,7 @@ def main():
     geographic_data = fetch_data(GEOGRAPHIC_API_URL, geographic_mock)
     skills_data = skills_mock  # No need for fallback; directly used
 
-    use_bert = False
+    use_bert = "--use-bert" in sys.argv
     if use_bert:
         # Initialize BERT pipeline
         bert_pipeline = initialize_bert()

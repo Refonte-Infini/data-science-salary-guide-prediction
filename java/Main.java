@@ -97,7 +97,7 @@ public class Main {
         double inflationRate = 0.025;
 
         // Process job descriptions with BERT
-        boolean useBert = false;
+        boolean useBert = Arrays.asList(args).contains("--use-bert");
         if(useBert) {
             List<JSONObject> bertResults = new ArrayList<>();
             for (String description : jobDescriptions) {
